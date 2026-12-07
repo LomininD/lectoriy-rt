@@ -1,11 +1,10 @@
 \documentclass[a4paper,12pt]{article}
+% Поиск в PDF
+\usepackage{cmap}
 \usepackage[T2A]{fontenc}
 \usepackage[utf8]{inputenc}
 
 \usepackage[russian]{babel}
-
-% Поиск в PDF
-\usepackage{cmap}
 
 \usepackage[top=25mm,bottom=30mm,left=20mm,right=20mm]{geometry}
 
@@ -18,6 +17,8 @@
 \usepackage{amsmath,amssymb,mathtools,amsthm}
 \usepackage{icomma}
 
+\usepackage{esint}
+
 \usepackage{tikz}
 \usetikzlibrary{angles, quotes}
 
@@ -25,7 +26,7 @@
 \renewcommand{\theequation}{\thesection.\arabic{equation}}
 
 % Отображать номера только тех формул, на которые есть ссылка
-\mathtoolsset{showonlyrefs=true}
+%\mathtoolsset{showonlyrefs=true}
 
 % Более привычные греческие буквы
 \renewcommand{\epsilon}{\varepsilon}
@@ -59,6 +60,10 @@
 
 \DeclareMathOperator{\Ln}{Ln}
 
+\DeclareMathOperator*{\res}{res}
+
+\newcommand{\darg}[2]{\Delta_{#1} \operatorname{arg} #2}
+
 % Стрелочки в рамочках для доказательств разных частей двусторонних утверждений
 \newcommand{\Boxedrightarrow}{\raisebox{0.3ex}{\(\boxed{\Rightarrow}\)}\;}
 \newcommand{\Boxedleftarrow}{\raisebox{0.3ex}{\(\boxed{\Leftarrow}\)}\;}
@@ -91,6 +96,8 @@
 \newtheorem*{reminder}{Напоминание}
 \newtheorem{example}{Пример}[section]
 \newtheorem*{examples}{Примеры}
+\newtheorem{lemma}{Лемма}[section]
+\numberwithin{equation}{section}
 
 % Команда для переноса во встраиваемых в строку формулах. Взята из книги «Набор и вёрстка в системе
 % LaTeX» С.М. Львовского.
@@ -136,6 +143,7 @@
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathreplacing}
 \usetikzlibrary{patterns}
+\usetikzlibrary{decorations.markings, arrows.meta}
 
 \newcommand\Section[1]{
     \refstepcounter{section}
@@ -159,3 +167,8 @@
 \pgfplotsset{compat=1.18}
 
 \usepackage{float}
+
+\makeatletter
+\AddEnumerateCounter{\asbuk}{\@asbuk}{щ}
+\AddEnumerateCounter{\Asbuk}{\@Asbuk}{Щ}
+\makeatother
